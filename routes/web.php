@@ -4,13 +4,16 @@ use App\Http\Controllers\PostController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', [UserController::class, "showCorrectHomePage"]);
-Route::post('/register', [UserController::class, "register"]);
-Route::post('/login', [UserController::class, "login"]);
-Route::post('/logout', [UserController::class, "logout"]);
+//User related routes
+Route::get('/', [UserController::class, "showCorrectHomePage"])->name("login");
+Route::post('/register', [UserController::class, "register"])->middleware("guest");
+Route::post('/login', [UserController::class, "login"])->middleware("guest");
+Route::post('/logout', [UserController::class, "logout"])->middleware("mustBeLoggedIn");
 
-
-Route::get("/create-post", [PostController::class, "showCreateForm"]);
-Route::post("/create-post", [PostController::class, "storeNewPost"]);
+//Post related routes
+Route::get("/create-post", [PostController::class, "showCreateForm"])->middleware("mustBeLoggedIn");
+Route::post("/create-post", [PostController::class, "storeNewPost"])->middleware("mustBeLoggedIn");
 Route::get("/post/{post}", [PostController::class, "viewSinglePost"]);
 
+//Profile related routes
+Route::get("/profile/{user:username}", [UserController::class, "profile"]);

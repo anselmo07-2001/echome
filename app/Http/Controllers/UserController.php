@@ -7,6 +7,14 @@ use Illuminate\Http\Request;
 
 class UserController extends Controller
 {
+    public function profile(User $user) {
+        return view("profile-posts", [
+            "username" => $user->username,
+            "posts" => $user->posts()->get(),
+            "postCount" => $user->posts()->count()
+        ]);
+    }
+
     public function logout() {
         auth()->logout();
         return redirect("/")->with("success", "You have succesfully logout.");
