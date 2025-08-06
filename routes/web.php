@@ -4,11 +4,17 @@ use App\Http\Controllers\PostController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
+// Route::get("/admin-only", function() {
+//     return "Only admins should be able to see this page.";
+// })->middleware("can:visitAdminPage");
+
 //User related routes
 Route::get('/', [UserController::class, "showCorrectHomePage"])->name("login");
 Route::post('/register', [UserController::class, "register"])->middleware("guest");
 Route::post('/login', [UserController::class, "login"])->middleware("guest");
 Route::post('/logout', [UserController::class, "logout"])->middleware("mustBeLoggedIn");
+Route::get("/manage-avatar", [UserController::class, "showAvatarForm"]);
+Route::post("/manage-avatar", [UserController::class, "storeAvatar"]);
 
 //Post related routes
 Route::get("/create-post", [PostController::class, "showCreateForm"])->middleware("mustBeLoggedIn");

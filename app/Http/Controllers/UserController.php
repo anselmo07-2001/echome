@@ -7,6 +7,15 @@ use Illuminate\Http\Request;
 
 class UserController extends Controller
 {
+    public function storeAvatar(Request $request) {
+        $request->file("avatar")->store("avatars", "public");
+    }
+
+    public function showAvatarForm() {
+        return view("avatar-form");
+    }
+
+
     public function profile(User $user) {
         return view("profile-posts", [
             "username" => $user->username,
