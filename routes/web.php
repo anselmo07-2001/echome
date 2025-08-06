@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\FollowController;
 use App\Http\Controllers\PostController;
 use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
@@ -23,6 +24,10 @@ Route::get("/post/{post}", [PostController::class, "viewSinglePost"]);
 Route::delete("/post/{post}", [PostController::class, "delete"])->middleware(['mustBeLoggedIn', 'can:delete,post']);
 Route::get("/post/{post}/edit", [PostController::class, "showEditForm"])->middleware(["mustBeLoggedIn", "can:update,post" ]);
 Route::put("/post/{post}", [PostController::class, "actuallyUpdate"])->middleware(["mustBeLoggedIn", "can:update,post" ]);
+
+// Follow related routes
+Route::post("/create-follow/{user:username}", [FollowController::class, "createFollow"])->middleware("mustBeLoggedIn");
+Route::post("/remove-follow/{user:username}", [FollowController::class, "removeFollow"])->middleware("mustBeLoggedIn");
 
 //Profile related routes
 Route::get("/profile/{user:username}", [UserController::class, "profile"]);
