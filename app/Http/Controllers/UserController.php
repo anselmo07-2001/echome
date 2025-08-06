@@ -23,6 +23,17 @@ class UserController extends Controller
         $filename = $user->id . "-" . uniqid() . ".jpg";
 
         Storage::disk("public")->put("avatars/" . $filename, $imgData);
+
+        $oldAvatar = $user->avatar;
+
+        $user->avatar = $filename;
+        $user->save();
+
+        if ($oldAvatar != "/fallback-avatar.jpg") {
+            Storage::disk("public")->delete(str_replace("/storage/", "", $oldAvatar));
+        }
+
+        return back()->with("success", "Uploaded new Avatar successfully");
     }
 
     public function showAvatarForm() {
@@ -32,6 +43,7 @@ class UserController extends Controller
 
     public function profile(User $user) {
         return view("profile-posts", [
+            "avatar" => $user->avatar,
             "username" => $user->username,
             "posts" => $user->posts()->get(),
             "postCount" => $user->posts()->count()
