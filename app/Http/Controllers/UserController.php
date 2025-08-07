@@ -6,8 +6,10 @@ use App\Models\Follow;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\View;
 use Intervention\Image\Drivers\Gd\Driver;
 use Intervention\Image\ImageManager;
+
 
 class UserController extends Controller
 {
@@ -41,21 +43,40 @@ class UserController extends Controller
         return view("avatar-form");
     }
 
-
-    public function profile(User $user) {
+    private function getSharedData($user) {
         $currentlyFollowing = 0;
 
         if (auth()->check()) {
             $currentlyFollowing = Follow::where([["user_id", "=", auth()->user()->id], ["followeduser", "=", $user->id]])->count();
         }
 
-
-        return view("profile-posts", [
+        View::share("sharedData", [
             "avatar" => $user->avatar,
             "username" => $user->username,
-            "posts" => $user->posts()->get(),
             "postCount" => $user->posts()->count(),
             "currentlyFollowing" => $currentlyFollowing
+        ]);
+    }
+
+    public function profile(User $user) {
+        $this->getSharedData($user);
+
+        return view("profile-posts", [
+            "posts" => $user->posts()->get(),
+        ]);
+    }
+
+    public function profileFollowers(User $user) {
+        $this->getSharedData($user);
+        return view("profile-posts", [
+            "posts" => $user->posts()->get(),
+        ]);
+    }
+
+    public function profileFollowings(User $user) {
+        $this->getSharedData($user);
+        return view("profile-posts", [
+            "posts" => $user->posts()->get(),
         ]);
     }
 
