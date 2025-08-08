@@ -54,7 +54,9 @@ class UserController extends Controller
             "avatar" => $user->avatar,
             "username" => $user->username,
             "postCount" => $user->posts()->count(),
-            "currentlyFollowing" => $currentlyFollowing
+            "currentlyFollowing" => $currentlyFollowing,
+            "followerCount" => $user->followers()->count(),
+            "followingCount" => $user->followingTheseUsers()->count(),
         ]);
     }
 
@@ -68,14 +70,17 @@ class UserController extends Controller
 
     public function profileFollowers(User $user) {
         $this->getSharedData($user);
-        return view("profile-posts", [
+
+        return view("profile-followers", [
+            "followers" => $user->followers()->latest()->get(),
             "posts" => $user->posts()->get(),
         ]);
     }
 
     public function profileFollowings(User $user) {
         $this->getSharedData($user);
-        return view("profile-posts", [
+        return view("profile-followings", [
+            "followings" => $user->followingTheseUsers()->latest()->get(),
             "posts" => $user->posts()->get(),
         ]);
     }
