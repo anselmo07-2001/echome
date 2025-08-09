@@ -24,6 +24,7 @@ Route::get("/post/{post}", [PostController::class, "viewSinglePost"]);
 Route::delete("/post/{post}", [PostController::class, "delete"])->middleware(['mustBeLoggedIn', 'can:delete,post']);
 Route::get("/post/{post}/edit", [PostController::class, "showEditForm"])->middleware(["mustBeLoggedIn", "can:update,post" ]);
 Route::put("/post/{post}", [PostController::class, "actuallyUpdate"])->middleware(["mustBeLoggedIn", "can:update,post" ]);
+Route::get("/search/{term}", [PostController::class, "search"]);
 
 // Follow related routes
 Route::post("/create-follow/{user:username}", [FollowController::class, "createFollow"])->middleware("mustBeLoggedIn");

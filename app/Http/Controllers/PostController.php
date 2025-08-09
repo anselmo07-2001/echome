@@ -8,6 +8,10 @@ use Illuminate\Support\Str;
 
 class PostController extends Controller
 {
+    public function search($term) {
+        return Post::search($term)->get()->load("user:id,username,avatar");   
+    }
+
     public function actuallyUpdate(Post $post, Request $request) {
         $incomingFields = $request->validate([
             "title" => "required",
