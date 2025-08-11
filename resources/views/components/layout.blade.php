@@ -24,7 +24,7 @@
         <h4 class="my-0 mr-md-auto font-weight-normal"><a href="/" class="text-white">EchoMe</a></h4>
         @auth
             <div class="flex-row my-3 my-md-0">
-                <a href="#" class="text-white mr-2 header-search-icon" title="Search" data-toggle="tooltip" data-placement="bottom"><i class="fas fa-search"></i></a>
+                <livewire:search />
                 <span class="text-white mr-2 header-chat-icon" title="Chat" data-toggle="tooltip" data-placement="bottom"><i class="fas fa-comment"></i></span>
                 <a href="/profile/{{ auth()->user()->username }}" class="mr-2"><img title="My Profile" data-toggle="tooltip" data-placement="bottom" style="width: 32px; height: 32px; border-radius: 16px" src="{{ auth()->user()->avatar }}" /></a>
                 <a class="btn btn-sm btn-success mr-2" href="/create-post">Create Post</a>
@@ -67,7 +67,7 @@
     {{ $slot }}
 
     <footer class="border-top text-center small text-muted py-3">
-      <p class="m-0">Copyright &copy; {{ date("Y")}} <a href="/" class="text-muted">OurApp</a>. All rights reserved.</p>
+      <p class="m-0">Copyright &copy; {{ date("Y")}} <a href="/" class="text-muted">EchoMe</a>. All rights reserved.</p>
     </footer>
 
     @auth
