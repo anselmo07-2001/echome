@@ -10,7 +10,10 @@
         <div class="search-overlay-top shadow-sm">
         <div class="container container--narrow">
             <label for="live-search-field" class="search-overlay-icon"><i class="fas fa-search"></i></label>
-            <input autocomplete="off" type="text" id="live-search-field" 
+            <input x-on:keydown="document.querySelector('.circle-loader').classList.add('circle-loader--visible');
+                                 if (document.querySelector('#no-results')) 
+                                    { document.querySelector('#no-results').style.display = 'none' } "
+                   wire:model.live.debounce.705ms="searchTerm" hautocomplete="off" type="text" id="live-search-field" 
                    class="live-search-field" placeholder="What are you interested in?">
             <span class="close-live-search" x-on:click="isOpen = false" ><i class="fas fa-times-circle"></i></span>
         </div>
@@ -19,7 +22,30 @@
         <div class="search-overlay-bottom">
         <div class="container container--narrow py-3">
             <div class="circle-loader"></div>
-            <div class="live-search-results"></div>
+            <div class="live-search-results live-search-results--visible">
+
+                @if (count($results) == 0 && $searchTerm !== "")
+                    <p id="no-results" class="alert alert-danger text-center shadow-sm">Sorry, we count not found any results for that search.</p>
+                @endif
+
+                @if (count($results))
+                    <div class="list-group shadow-sm">
+                        <div class="list-group-item active">
+                            <strong>Search Results</strong> 
+                            ({{ count($results) }}  {{ count($results) > 1 ? "results" : "result"}} found)
+                        </div>
+                    
+                        @foreach ($results as $post)
+                            <a href="/post/{{$post->id}}" class="list-group-item list-group-item-action">
+                                <img class="avatar-tiny" src="{{ $post->user->avatar }}"> <strong>{{$post->title}}</strong>
+                                <span class="text-muted small">
+                                    by {{ $post->user->username }} on {{ $post->created_at->format('n/j/Y')}}
+                                </span>
+                            </a>
+                        @endforeach
+                    </div>
+                @endif
+            </div>
         </div>
         </div>
     </div>

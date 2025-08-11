@@ -16,7 +16,7 @@ class Search extends Component
             $this->results = array();
         }
         else {
-            $post = Post::search($this->results)->get();
+            $post = Post::search($this->searchTerm)->get();
             $this->results = $post;
         }
 
