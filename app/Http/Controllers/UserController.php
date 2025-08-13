@@ -4,8 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Events\OurExampleEvent;
 use App\Models\Follow;
+use App\Models\Post;
 use App\Models\User;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Facades\View;
 use Intervention\Image\Drivers\Gd\Driver;
@@ -14,6 +16,22 @@ use Intervention\Image\ImageManager;
 
 class UserController extends Controller
 {
+    public function loginApi(Request $request) {
+        $incomingFields = $request->validate([
+            "username" => "required",
+            "password" => "required"
+        ]);
+
+        if (auth()->attempt($incomingFields)) {
+            $user = User::where("username", $incomingFields["username"])->first();
+            $token = $user->createToken("echometokken")->plainTextToken;
+            return $token;
+        }
+
+        return "";
+    }
+
+
     public function storeAvatar(Request $request) {
         $request->validate([
             "avatar" => "required|image|max:3000"
@@ -99,7 +117,12 @@ class UserController extends Controller
             ]);
         }
         else {
-            return view("homepage");
+            $postCount = Cache::remember('postCount', 20, function () {
+                return Post::count();
+            });
+            return view("homepage", [
+                "postCount" => $postCount
+            ]);
         }
     }
 
